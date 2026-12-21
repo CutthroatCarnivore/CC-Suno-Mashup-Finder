@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "CC Suno Mashup Finder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Cutthroat Carnivore",
-  "description": "Compare your public songs with Suno mutuals and download ranked mashup ideas as Markdown. By Cutthroat Carnivore.",
+  "description": "Match Suno mutuals by lyrical theme and sound. Download a Markdown shortlist with two balanced Cutthroat Carnivore mashup plans.",
   "homepage_url": "https://github.com/CutthroatCarnivore/CC-Suno-Mashup-Finder",
   "icons": {
     "16": "icons/cc16.png",

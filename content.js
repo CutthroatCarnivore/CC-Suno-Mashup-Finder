@@ -62,7 +62,7 @@
       await wait(750);
       try{
         const tracks=await read(name,signal);
-        results.push({name,count:tracks.length,match:Mashup.best(mine,tracks)});
+        results.push({name,count:tracks.length,readable:tracks.filter(t=>t.lyrics).length,match:Mashup.best(mine,tracks)});
       }catch(e){
         if(signal.aborted)break;
         const error=/^HTTP \d+$/.test(e.message)?e.message:'Profile unavailable';
@@ -89,7 +89,7 @@
     host.style.cssText='flex:none;margin:6px 0';
     const root=host.attachShadow({mode:'open'});
     const style=el('style',':host{color:#fff;font:12px system-ui}section{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#17151c;border-radius:12px;border-left:3px solid #ff3359}div{flex:1;min-width:145px;overflow-wrap:anywhere}b{font-size:13px}small{color:#ff7891;display:block;font:700 10px system-ui;letter-spacing:1px}span{display:block;color:#ddd;margin-top:3px}button,a{cursor:pointer;background:#ff4266;color:#160809;font:700 12px system-ui;border:none;padding:8px 12px;border-radius:18px;text-decoration:none}a{background:#f7ebee}');
-    const box=el('section',''), info=el('div',''), status=el('span','Compare public songs with mutuals');
+    const box=el('section',''), info=el('div',''), status=el('span','Match lyrics and plan two balanced versions');
     const start=el('button','Find mashups'),save=el('a','Save .md');
     save.hidden=true;
     info.append(el('small','CUTTHROAT CARNIVORE'),el('b','CC Suno Mashup Finder'),status);
